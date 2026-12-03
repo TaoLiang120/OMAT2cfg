@@ -1,0 +1,14 @@
+import os, sys
+from omat2cfg.process.omat_raw2pickle.extractor  import get_both_atoms_list
+from omat2cfg.process.omat_raw2pickle.extractor import from_file, display_atoms, test_extract
+
+FNAMES = ["aimd-from-PBE-1000-npt", "aimd-from-PBE-3000-nvt", \
+         "rattled-500-subsampled", "aimd-from-PBE-1000-nvt", \
+         "rattled-1000-subsampled", "rattled-500", \
+         "aimd-from-PBE-3000-npt", "rattled-1000", "rattled-relax", \
+         "rattled-300", "rattled-300-subsampled"]
+
+isAlex = False
+i = 0
+fheader = FNAMES[i]
+get_both_atoms_list(fheader, isAlex=isAlex)

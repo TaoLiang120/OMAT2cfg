@@ -1,0 +1,33 @@
+import os
+import copy
+from omat2cfg.cfgs.cfgs import MTPcfg, MTPcfgs, ASE_config
+from omat2cfg.process.omat import FNAMES, Root_Path
+from omat2cfg.process.omat import generate_ANstring
+from omat2cfg.process.omat import single_atom_energies_RCCAs, single_atom_energies_FeHHeCr
+
+atomicnumbers =  [26, 1, 2, 24]
+
+anstr  = generate_ANstring(atomicnumbers)
+if len(atomicnumbers) == 4:
+    single_atom_energies = copy.deepcopy(single_atom_energies_FeHHeCr)
+elif len(atomicnumbers) == 9:
+    single_atom_energies = copy.deepcopy(single_atom_energies_RCCAs)
+else:
+    single_atom_energies = None
+
+FNAMES_all = FNAMES + ["sAlex"]
+
+fout = "summarized_" + anstr + ".cfg"
+fout = os.path.join(os.getcwd(), fout)
+list_cfgs = []
+for i in range(len(FNAMES_all)):
+    fheader = FNAMES_all[i]
+    fname = fheader + "_" + anstr +".cfg"
+    fname = os.path.join(os.getcwd(), fname)
+    tmpcfgs = MTPcfgs.from_file(fname)
+    print(f"--- ncfgs:{tmpcfgs.ncfgs} ---")
+    list_cfgs += tmpcfgs.cfgs
+
+sumcfgs = MTPcfgs(list_cfgs)
+print(f"--- final ncfgs:{sumcfgs.ncfgs} ---")
+sumcfgs.to_file(fout)

@@ -1,0 +1,35 @@
+units         metal
+dimension     3
+atom_style    atomic
+atom_modify   map array
+boundary      p  p  p
+
+
+pair_style hybrid/overlay eam/alloy eam/fs
+read_data     FeCr10.dat
+pair_coeff * * eam/alloy FeCCr_d.eam.alloy Fe Cr
+pair_coeff * * eam/fs FeCCr_s.eam.fs Fe Cr
+
+
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+
+compute p all pressure thermo_temp
+
+thermo_style custom step temp pe ke etotal c_p[1] c_p[2] c_p[3] c_p[4] c_p[5] c_p[6]
+thermo 10
+
+timestep     0.00025
+
+compute     pe  all pe
+compute     ke  all ke
+
+#fix 1 all box/relax iso 0.0 vmax 0.001
+
+dump mydump all custom 1 dump.ase id type x y z fx fy fz 
+dump_modify mydump sort id
+
+minimize     0.0 1.0e-6 200000   2000000
+
+write_data out.dat
+

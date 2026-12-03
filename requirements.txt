@@ -1,0 +1,8 @@
+numpy>=1.26.0
+pymatgen>=2023.11.12
+pandas>=2.0.1
+matplotlib-inline>=0.1.7
+setuptools>=67.7.2
+
+ase>=3.22.1
+monty>=2024.7.12

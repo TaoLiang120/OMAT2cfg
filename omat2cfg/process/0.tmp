@@ -1,0 +1,40 @@
+import os
+import copy
+from omat2cfg.cfgs.cfgs import MTPcfg, MTPcfgs, ASE_config
+from omat2cfg.process.omat import FNAMES, Root_Path
+from omat2cfg.process.omat import generate_ANstring
+from omat2cfg.process.omat import single_atom_energies_RCCAs, single_atom_energies_FeHHeCr
+
+atomicnumbers =  [26, 1, 2, 24]
+
+anstr  = generate_ANstring(atomicnumbers)
+if len(atomicnumbers) == 4:
+    single_atom_energies = copy.deepcopy(single_atom_energies_FeHHeCr)
+elif len(atomicnumbers) == 9:
+    single_atom_energies = copy.deepcopy(single_atom_energies_RCCAs)
+else:
+    single_atom_energies = None
+
+i = 0
+fheader = FNAMES[i]
+fpath = os.path.join(Root_Path,"OMAT",fheader)
+fout = fheader + "_" + anstr +".cfg"
+fout = os.path.join(os.getcwd(), fout)
+
+index = ":"
+get_mindist = True
+get_composition = True
+to_feature = True
+thisASE = ASE_config.from_omat_pickle(fpath, atomicnumbers, index=index,
+                  select_by_elements=True, title=fheader)
+
+thisASE.to_cfg(fout, atomicnumbers, single_atom_energies=single_atom_energies, nsteps=1, input_ns=None,
+               get_mindist=get_mindist, get_composition=get_composition, to_feature=to_feature,
+               auto_output_tags=False,
+               to_supercell=True, to_forces=True, to_energy=True,
+               to_stress=True,
+               modify_energy=False)
+
+tmpcfgs = MTPcfgs.from_file(fout)
+print(f"--- ncfgs:{tmpcfgs.ncfgs} ---")
+tmpcfgs.to_file(fout)

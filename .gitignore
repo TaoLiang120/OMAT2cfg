@@ -1,0 +1,13 @@
+# macOS / IDE
+.DS_Store
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+
+# Too large for GitHub (>100 MB)
+examples/VASP_test/vasprun.xml
